@@ -94,31 +94,30 @@
     "supportUrl": "https://api-production-0cc02593.up.railway.app/support"
   },
   {
-    "slug": "norma-games",
-    "name": "Norma Games",
+    "slug": "rally-for-serve",
+    "name": "Rally for Serve",
     "category": "experiences",
     "platforms": [
       "Meta Quest"
     ],
-    "status": "available",
+    "status": "coming-soon",
     "featured": false,
     "listed": true,
     "page": false,
-    "summary": "Games for Meta Quest that open in the headset’s Browser. Free, with nothing to install.",
-    "playing": "Now playing: table tennis against Master Kaito.",
+    "summary": "Single-player VR table tennis against Master Kaito, in four distinctive venues.",
+    "price": "$17.99",
+    "storeUrl": null,
     "externalUrl": "https://play.normaapps.com",
     "externalLabel": "play.normaapps.com",
-    "price": "Free",
     "cardImage": {
-      "src": "/assets/products/norma-games/dojo-960.webp",
-      "srcset": "/assets/products/norma-games/dojo-480.webp 480w, /assets/products/norma-games/dojo-960.webp 960w",
+      "src": "/assets/products/rally-for-serve/cover-960.webp",
+      "srcset": "/assets/products/rally-for-serve/cover-480.webp 480w, /assets/products/rally-for-serve/cover-960.webp 960w",
       "width": 960,
       "height": 540,
-      "alt": "Master Kaito waits across a table tennis table in a dark dojo, captured in the game"
+      "alt": "Rally for Serve: Master Kaito, ready to serve"
     },
     "cardTone": "teal",
-    "statusText": "Free to play",
-    "tagline": "Games for Meta Quest"
+    "tagline": "VR table tennis for Meta Quest"
   },
   {
     "slug": "norma-spatial-lab",
