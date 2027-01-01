@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { lockup } from '../src/templates/brand.mjs';
-import { esc } from '../src/templates/pages.mjs';
+import { esc, statusLabel } from '../src/templates/pages.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const chrome = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
@@ -48,7 +48,7 @@ ${lead ? screens(lead) : ''}`);
 function productOg(p) {
   return page(`<div class="pad">
     ${lockup({ height: 40 })}
-    <p style="margin-top: 150px; font-size: 18px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #0f3d3d">${esc(p.statusText || '')}</p>
+    <p style="margin-top: 150px; font-size: 18px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #0f3d3d">${esc(statusLabel(p))}</p>
     <h1 style="font-size: 68px; margin-top: 18px; letter-spacing: -0.03em; line-height: 1.05">${esc(p.name)}</h1>
     <p style="font-size: 26px; margin-top: 16px; color: #5e5e5b; letter-spacing: -0.01em; max-width: 470px">${esc(p.summary)}</p>
   </div>

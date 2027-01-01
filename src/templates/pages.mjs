@@ -17,6 +17,7 @@ const isAvailable = (p) => p.status === 'available' && Boolean(p.appStoreUrl);
 const platformList = (p) => p.platforms.join(' and ');
 
 export function statusLabel(p) {
+  if (isAvailable(p) && p.amazonUrl) return `Available on ${platformList(p)}`;
   if (isAvailable(p)) return 'Available on the App Store';
   if (p.storeUrl) return `Available on ${platformList(p)}`;
   if (p.statusText) return p.statusText;
@@ -72,10 +73,11 @@ function header() {
 
 function footer(site, products) {
   const pages = products.filter((p) => p.listed && p.page);
+  const apps = products.filter((p) => p.listed && (p.page || p.privacyUrl));
   const links = [
     ...pages.map((p) => `<a href="${productRoute(p)}">${esc(p.name)}</a>`),
     `<a href="/privacy/">Website privacy</a>`,
-    ...pages.flatMap((p) => [
+    ...apps.flatMap((p) => [
       p.privacyUrl && `<a href="${esc(p.privacyUrl)}" rel="noopener">${esc(p.name)} privacy</a>`,
       p.supportUrl && `<a href="${esc(p.supportUrl)}" rel="noopener">${esc(p.name)} support</a>`,
     ]),
@@ -165,6 +167,27 @@ function devCard(p) {
 </li>`;
 }
 
+/* An app that is out and has no page of its own: one link to each store. */
+function storeCard(p) {
+  const i = p.cardImage;
+  const stores = [
+    ['App Store', p.appStoreUrl, 'for iPhone'],
+    ['Amazon Appstore', p.amazonUrl, 'for Fire TV'],
+  ].filter(([, url]) => url);
+  return `<li class="card card-play card-store card-${esc(p.cardTone || 'teal')}">
+  <div class="card-link">
+    <div class="card-text">
+      <h3>${esc(p.name)}</h3>
+      <p class="card-summary">${esc(p.summary)}</p>
+      <p class="card-playing">${esc(p.price)}</p>
+      <p class="card-meta"><span class="tag">${esc(statusLabel(p))}</span></p>
+      <p class="card-stores">${stores.map(([name, url, device]) => `<a class="card-go" href="${esc(url)}" rel="noopener" aria-label="${esc(`${p.name} ${device} on the ${name}`)}">${name}${ARROW}</a>`).join('')}</p>
+    </div>
+    <img class="card-image" src="${i.src}" srcset="${i.srcset}" sizes="(max-width: 760px) 100vw, 560px" width="${i.width}" height="${i.height}" alt="${esc(i.alt)}" loading="lazy" decoding="async">
+  </div>
+</li>`;
+}
+
 /* A game sold elsewhere: the whole card links out, to the store once `storeUrl` is set, and to the game's own site until then. */
 function playCard(p) {
   const i = p.cardImage;
@@ -189,11 +212,25 @@ export function homePage(site, products) {
   const listed = products.filter((p) => p.listed);
   const lead = listed.find((p) => p.featured);
   const dev = listed.filter((p) => p !== lead && p.status === 'in-development');
+  const apps = listed.filter((p) => p !== lead && !p.page && isAvailable(p));
   const play = listed.filter((p) => p !== lead && p.status !== 'in-development' && p.externalUrl && !p.page);
 
   const body = `<h1 class="visually-hidden">Norma, independent software publisher</h1>
 <div id="products">
 ${lead ? featured(lead) : ''}
+${
+  apps.length
+    ? `<section class="dev play" aria-labelledby="apps-title">
+  <div class="wrap dev-grid">
+    <div class="dev-intro">
+      <h2 id="apps-title" class="section-title">Apps</h2>
+      <p>Made for iPhone and Fire TV.</p>
+    </div>
+    <ul class="cards">${apps.map(storeCard).join('')}</ul>
+  </div>
+</section>`
+    : ''
+}
 ${
   play.length
     ? `<section class="dev play" aria-labelledby="play-title">

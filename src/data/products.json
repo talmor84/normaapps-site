@@ -8,9 +8,7 @@
       "iPhone"
     ],
     "price": "Free",
-    "status": "coming-soon",
-    "statusText": "In App Store review",
-    "statusNote": "Norma Health is in App Store review. This page will link to the App Store as soon as the app is available.",
+    "status": "available",
     "featured": true,
     "listed": true,
     "page": true,
@@ -94,6 +92,35 @@
     "supportUrl": "https://api-production-0cc02593.up.railway.app/support"
   },
   {
+    "slug": "norma-tv",
+    "name": "Norma TV",
+    "category": "experiences",
+    "platforms": [
+      "iPhone",
+      "Fire TV"
+    ],
+    "status": "available",
+    "featured": false,
+    "listed": true,
+    "page": false,
+    "tagline": "Your photos on your TV",
+    "summary": "Your photos and home videos, on your TV.",
+    "price": "Free",
+    "appStoreUrl": "https://apps.apple.com/us/app/norma-tv/id6835228759",
+    "amazonUrl": "https://www.amazon.com/gp/mas/dl/android?p=com.normaadi.personaltv",
+    "externalUrl": null,
+    "privacyUrl": "https://normatv.com/privacy/",
+    "supportUrl": "https://normatv.com/support/",
+    "cardImage": {
+      "src": "/assets/products/norma-tv/card-960.webp",
+      "srcset": "/assets/products/norma-tv/card-480.webp 480w, /assets/products/norma-tv/card-960.webp 960w",
+      "width": 960,
+      "height": 540,
+      "alt": "Norma TV on iPhone: the library of albums, and the remote for the living room TV"
+    },
+    "cardTone": "warm"
+  },
+  {
     "slug": "rally-for-serve",
     "name": "Rally for Serve",
     "category": "experiences",
@@ -139,22 +166,5 @@
       "alt": "A table tennis match in a dojo, from a Norma Spatial Lab prototype for Meta Quest"
     },
     "cardTone": "teal"
-  },
-  {
-    "slug": "norma-personal-tv",
-    "name": "Norma Personal TV",
-    "nameNote": "Working title",
-    "category": "experiences",
-    "platforms": [
-      "Fire TV"
-    ],
-    "status": "in-development",
-    "featured": false,
-    "listed": true,
-    "page": false,
-    "tagline": "Television",
-    "summary": "A media application for Fire TV.",
-    "cardImage": null,
-    "cardTone": "warm"
   }
 ]
