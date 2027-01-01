@@ -27,6 +27,7 @@ npm run serve   # serve dist/ at http://localhost:4321
    | `platforms`, `price`, `appStoreCategory` | Facts shown on the product page. |
    | `status`, `statusText` | `available`, `coming-soon` or `in-development`, plus optional precise wording such as "In App Store review". |
    | `appStoreUrl`, `externalUrl` | The store button appears only when `status` is `available` and `appStoreUrl` is set. |
+   | `amazonUrl` | Amazon Appstore link. An available app without a page gets a card under "Apps" with one link per store. |
    | `privacyUrl`, `supportUrl` | Linked from the product page and the footer. |
    | `featured` | Shows the product in the large homepage panel (one product at a time). |
    | `listed` | Shows the product in the homepage library. |
